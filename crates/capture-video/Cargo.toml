@@ -1,0 +1,8 @@
+[package]
+name = "kaptur-capture-video"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+kaptur-common.workspace = true
+# Fase 2: [target.'cfg(windows)'.dependencies] windows-capture = "2.0.1"

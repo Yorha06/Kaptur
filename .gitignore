@@ -1,0 +1,11 @@
+/target/
+/dist/
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+*.mp4
+*.mkv
+*.log
+*.tmp
+*.bak

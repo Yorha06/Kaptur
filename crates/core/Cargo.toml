@@ -1,0 +1,9 @@
+[package]
+name = "kaptur-core"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+kaptur-common.workspace = true
+# Fase berikutnya: tambahkan kaptur-capture-video, kaptur-capture-audio,
+# kaptur-encode, kaptur-mux di sini saat pipeline dirakit.

@@ -1,0 +1,7 @@
+[package]
+name = "kaptur-encode"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+kaptur-common.workspace = true
