@@ -19,12 +19,12 @@ Kaptur is a native Windows screen recorder for capturing the full desktop, a sel
 - Indonesian and English interface labels (main navigation, recording controls, settings, and library).
 - Installer generation using Inno Setup 6.
 
-## Catatan perbaikan FPS dan ukuran file
+## FPS and file size notes
 
-- **Ukuran file:** encoder memakai VBR terbatas (rata-rata = bitrate yang dipilih, puncak 1,5x). Mode "quality" murni tidak lagi dipakai karena banyak encoder GPU mengabaikan batas bitrate (hasilnya ~500 MB/menit). Perkiraan ukuran: bitrate (Mbps) x 7,5 = MB per menit (12 Mbps ~ 90 MB/menit, 18 Mbps ~ 135 MB/menit).
-- **Perekaman jendela:** ukuran output diambil dari frame asli WGC, bukan dari `GetWindowRect`, sehingga tidak ada lagi resize CPU per frame.
-- **Kelancaran:** pengolahan frame berjalan di thread encoder terpisah; timestamp dirapikan ke grid FPS tetap (monitor 144 Hz tidak lagi membuat jitter).
-- Variabel lingkungan opsional: `KAPTUR_QUALITY_MODE=1` (kembali ke mode quality), `KAPTUR_LEGACY_ENCODER=1` (encoder lama).
+- **File size:** the encoder uses constrained VBR (average = the selected bitrate, peak = 1.5x). Pure "quality" mode is no longer used because many GPU encoders ignore the bitrate cap (resulting in ~500 MB/min). Size estimate: bitrate (Mbps) x 7.5 = MB per minute (12 Mbps ~ 90 MB/min, 18 Mbps ~ 135 MB/min).
+- **Window capture:** the output size is taken from the native WGC frame rather than from `GetWindowRect`, so there is no longer a per-frame CPU resize.
+- **Smoothness:** frame processing runs on a separate encoder thread; timestamps are snapped to a fixed FPS grid (a 144 Hz monitor no longer causes jitter).
+- Optional environment variables: `KAPTUR_QUALITY_MODE=1` (revert to quality mode), `KAPTUR_LEGACY_ENCODER=1` (legacy encoder).
 
 ## Native media pipeline
 
